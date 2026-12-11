@@ -1,0 +1,10 @@
+현실 레벨업 v0.8.2 모바일 PWA
+
+1. GitHub에 새 공개 저장소 real-life-rpg 생성 (무료 Pages 사용 기준).
+2. 압축을 풀고 index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png, .nojekyll을 저장소 루트에 업로드.
+3. Settings > Pages > Deploy from a branch > main > /(root) > Save.
+4. Pages에서 표시되는 HTTPS 주소를 휴대폰 브라우저로 접속.
+5. Android Chrome 메뉴 > 앱 설치 또는 홈 화면에 추가. iPhone Safari 공유 > 홈 화면에 추가 > 웹 앱으로 열기(표시되는 경우).
+6. 온라인 상태에서 한 번 열고, 이후 비행기 모드에서 다시 열어 확인.
+
+기존 PC 기록은 설정에서 JSON 백업 후 휴대폰 앱에서 복원. 백업 JSON은 절대 공개 저장소에 업로드하지 마세요. 기기 간 자동 동기화 없음.
