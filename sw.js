@@ -1,4 +1,4 @@
-const CACHE='real-life-rpg-mobile-103-1';
+const CACHE='real-life-rpg-mobile-104-1';
 const ENGINE='https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js';
 const ASSETS=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(async c=>{await c.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})));}).then(()=>self.skipWaiting()));});
