@@ -1,6 +1,6 @@
-const CACHE='real-life-rpg-mobile-120-1';
+const CACHE='real-life-rpg-mobile-121-1';
 const ENGINE='https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js';
-const ASSETS=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const ASSETS=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./fantasy-art.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(async c=>{await c.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})));}).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('real-life-rpg-mobile-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;if(e.request.url===ENGINE){e.respondWith(caches.open(CACHE).then(async c=>{let cached=await c.match(ENGINE);if(cached)return cached;let r=await fetch(e.request);if(r.ok||r.type==='opaque')await c.put(ENGINE,r.clone());return r}));return}if(new URL(e.request.url).origin!==self.location.origin)return;if(e.request.mode==='navigate'||new URL(e.request.url).pathname.endsWith('/index.html')){e.respondWith(fetch(e.request,{cache:'no-store'}).then(async r=>{if(r.ok){const c=await caches.open(CACHE);await c.put('./index.html',r.clone());}return r;}).catch(()=>caches.match('./index.html')));return;}e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)));});
